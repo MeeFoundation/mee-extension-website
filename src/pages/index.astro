@@ -1,8 +1,8 @@
 ---
-import Layout from "@layouts/Layout.astro";
-import { Header, Footer } from "mee-components";
-import { header, footer, globalPrivacyControlLink } from "../config";
 import ChromeStoreBadge from "@components/ChromeStoreBadge.astro";
+import Layout from "@layouts/Layout.astro";
+import { Footer, Header, MirrorLogo, TypingLogo } from "mee-components";
+import { footer, globalPrivacyControlLink, header } from "../config";
 
 const benefits = [
   {
@@ -21,8 +21,7 @@ const benefits = [
   },
   {
     title: "Convenience",
-    description:
-      `It automatically sends the <a href='${globalPrivacyControlLink}' target='_blank' class='text-brand-600 underline dark:text-brand-300'>Global Privacy Control</a> “opt out” signal to every website you visit. All you have to do is install it—nothing else to do!`,
+    description: `It automatically sends the <a href='${globalPrivacyControlLink}' target='_blank' class='text-brand-600 underline dark:text-brand-300'>Global Privacy Control</a> “opt out” signal to every website you visit. All you have to do is install it—nothing else to do!`,
     image: "/images/convenience-benefit.svg",
     imageDark: "/images/convenience-benefit-dark.svg",
   },
@@ -30,7 +29,13 @@ const benefits = [
 ---
 
 <Layout title="Mee Extension">
-  <Header header={header} location="Mee Extension" />
+  <Header header={header} location="Mee Extension">
+    <div slot="logo">
+      <a href={header.logoLink}>
+        <TypingLogo size="small" /><MirrorLogo size="small" /></a
+      >
+    </div>
+  </Header>
   <main class="">
     <article
       class="relative flex h-full min-h-screen w-screen flex-col items-center gap-16 overflow-hidden pt-27"
@@ -41,8 +46,16 @@ const benefits = [
         <div
           class="flex max-w-150 flex-col items-center justify-center gap-6 px-6 transition-opacity duration-500 md:p-0"
         >
-          <img src="/images/extension.svg" class="dark:hidden" alt="illustration"/>
-          <img src="/images/extension-dark.svg" class="hidden dark:block" alt="illustration"/>
+          <img
+            src="/images/extension.svg"
+            class="dark:hidden"
+            alt="illustration"
+          />
+          <img
+            src="/images/extension-dark.svg"
+            class="hidden dark:block"
+            alt="illustration"
+          />
           <h1
             class="marker text-center text-4xl font-semibold text-gray-900 lg:text-7xl lg:tracking-0.02 dark:text-grey-50"
           >
@@ -51,7 +64,8 @@ const benefits = [
           <h2
             class="text-center text-xl tracking-0.02 text-gray-800 md:text-2xl lg:text-3xl dark:text-grey-100"
           >
-            Install it and it tells every website you visit not to sell/share your personal data. It’s as simple as that!
+            Install it and it tells every website you visit not to sell/share
+            your personal data. It’s as simple as that!
           </h2>
         </div>
       </section>
@@ -80,8 +94,10 @@ const benefits = [
                         <div class="flex items-center gap-2 text-left text-xl font-semibold text-grey-900 lg:text-2xl dark:text-grey-50">
                           {benefit.title}
                         </div>
-                        <div class="text-sm text-grey-800 lg:text-base dark:text-grey-200" set:html={benefit.description}>
-                        </div>
+                        <div
+                          class="text-sm text-grey-800 lg:text-base dark:text-grey-200"
+                          set:html={benefit.description}
+                        />
                       </div>
                     </div>
                   </div>
